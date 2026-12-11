@@ -1,0 +1,13 @@
+# Render blueprint: deploys Agreed as a free web service.
+# Render → New → Blueprint → pick this repo.
+services:
+  - type: web
+    name: agreed
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
